@@ -36,9 +36,9 @@ A responsive registration form with a **Retro/Synthwave** aesthetic, inspired by
 
 1. Clone this repository:
 
-``bash
+```bash
 
-git clone [https://github.com/hugoalvessiq/retro-shop-cadastro.git](https://github.com/hugoalvessiq/retro-shop-cadastro.git)
+git clone https://github.com/hugoalvessiq/retro-shop-cadastro.git
 
 ```
 
