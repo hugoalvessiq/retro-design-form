@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-br">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Cadastro — Retro Shop</title>
+        <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Varela+Round&display=swap" rel="stylesheet" />
+        <link rel="stylesheet" type="text/css" href="styles.css">
+        <script src="scripts.js" defer></script>
+    </head>
+    <body>
+        <div class="form-container">
+            <form>
+                <h2>Retro Shop — Register</h2>
+
+                <label for="fullname">Full Name</label>
+                <input type="text" id="fullname" name="fullname" placeholder="Your full name" required class="full" />
+
+                <label for="username">User Name</label>
+                <input type="text" id="username" name="username" placeholder="Username" required />
+
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone" placeholder="+55 (xx) xxxxx-xxxx" />
+
+                <label for="email">E‑mail</label>
+                <input type="email" id="email" name="email" placeholder="seu@exemplo.com" required class="full" />
+
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Crie uma senha" required class="full" />
+
+                <label for="confirm">Confirm password</label>
+                <input type="password" id="confirm" name="confirm" placeholder="Repita a senha" required class="full" />
+
+                <label for="dob">Date of birth</label>
+                <input type="date" id="dob" name="dob" class="full" />
+
+                <label for="address">Address</label>
+                <input type="text" id="address" name="address" placeholder="Rua, número, complemento" class="full" />
+
+                <label for="city">City</label>
+                <input type="text" id="city" name="city" placeholder="Cidade" />
+
+                <label for="zip">Zip</label>
+                <input type="text" id="zip" name="zip" placeholder="00000-000" />
+
+                <label for="preferences">Preferences</label>
+                <select id="preferences" name="preferences" multiple size="3" class="full">
+                    <option value="vinil">Vinyl record</option>
+                    <option value="camisetas">Retro T-shirts</option>
+                    <option value="decoração">Vintage decor</option>
+                    <option value="eletronicos">Classic electronics</option>
+                </select>
+
+                <label class="checkbox full">
+                    <input type="checkbox" id="newsletter" name="newsletter" />
+                    I want to receive news and promotions.
+                </label>
+
+                <label class="checkbox full">
+                    <input type="checkbox" id="terms" name="terms" required />
+                    I agree to the terms and conditions.
+                </label>
+
+                <div class="actions full">
+                    <button type="submit">Create account</button>
+                    <button type="reset" class="secondary">Reset Form</button>
+                </div>
+            </form>
+        </div>
+    </body>
+</html>

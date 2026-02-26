@@ -1,0 +1,228 @@
+/* Paleta
+#360185 (roxo escuro)
+#8F0177 (magenta)
+#DE1A58 (pink/verm)
+#F4B342 (amarelo)
+#EAEFEF (off-white)
+#BFC9D1 (cinza claro)
+#25343F (azul petróleo)
+#FF9B51 (laranja)
+*/
+
+:root {
+  --purple: #360185;
+  --magenta: #8f0177;
+  --pink: #de1a58;
+  --yellow: #f4b342;
+  --off: #eaefef;
+  --light: #bfc9d1;
+  --deep: #25343f;
+  --orange: #ff9b51;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    rgba(54, 1, 133, 0.95) 0%,
+    rgba(143, 1, 119, 0.85) 40%,
+    rgba(37, 52, 63, 0.85) 100%
+  );
+  color: var(--off);
+  font-family: "Varela Round", Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.form-container {
+  width: 100%;
+  max-width: 640px;
+  background: linear-gradient(
+    180deg,
+    rgba(234, 239, 239, 0.06),
+    rgba(255, 255, 255, 0.02)
+  );
+  border: 4px solid rgba(255, 155, 81, 0.12);
+  border-radius: 12px;
+  box-shadow:
+    10px 10px 0 0 rgba(37, 52, 63, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  padding: 30px;
+  backdrop-filter: blur(2px);
+}
+
+h2 {
+  font-family: "Press Start 2P", monospace;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--yellow);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  grid-column: 1 / -1;
+}
+
+h2::before {
+  content: "";
+  width: 34px;
+  height: 6px;
+  background: linear-gradient(90deg, var(--orange), var(--pink));
+  border-radius: 3px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Labels */
+label {
+  font-size: 12px;
+  color: var(--light);
+  margin-left: 6px;
+  align-self: end;
+}
+
+/* Inputs Base */
+input:not([type="checkbox"]),
+select {
+  width: 100%;
+  padding: 11px 12px;
+  font-size: 13px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--off);
+  border: 2px solid rgba(191, 201, 209, 0.12);
+  box-shadow: 4px 4px 0 0 rgba(37, 52, 63, 0.5);
+  outline: none;
+  transition: all 180ms ease;
+  font-family: inherit;
+}
+
+/* Lógica de colunas */
+.full {
+  grid-column: 1 / -1;
+}
+
+/* Ajuste para labels não flutuarem ao lado dos inputs */
+label:not(.checkbox) {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+}
+
+/* Exceção: Labels que dividem linha */
+label[for="username"],
+label[for="city"] {
+  grid-column: 1 / span 1;
+}
+label[for="phone"],
+label[for="zip"] {
+  grid-column: 2 / span 1;
+}
+
+/* Inputs que dividem linha */
+#username,
+#city {
+  grid-column: 1 / span 1;
+}
+#phone,
+#zip {
+  grid-column: 2 / span 1;
+}
+
+/* Interações */
+input:focus,
+select:focus {
+  transform: translateY(-2px);
+  border-color: var(--pink);
+  box-shadow:
+    0 0 18px 3px rgba(222, 26, 88, 0.12),
+    6px 6px 0 0 rgba(37, 52, 63, 0.45);
+}
+
+::placeholder {
+  color: rgba(191, 201, 209, 0.4);
+  font-style: italic;
+}
+
+select[multiple] {
+  height: 100px;
+}
+
+/* Checkboxes */
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  padding: 5px 0;
+}
+
+.checkbox input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--pink);
+}
+
+/* Botões */
+.actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+button[type="submit"] {
+  padding: 12px 20px;
+  font-family: "Press Start 2P", monospace;
+  font-size: 11px;
+  color: var(--deep);
+  background: linear-gradient(180deg, var(--yellow), var(--orange));
+  border: 3px solid rgba(37, 52, 63, 0.65);
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 6px 6px 0 0 rgba(37, 52, 63, 0.6);
+}
+
+button.secondary {
+  background: transparent;
+  color: var(--off);
+  border: 2px dashed rgba(191, 201, 209, 0.3);
+  padding: 10px 15px;
+  cursor: pointer;
+  font-size: 12px;
+  border-radius: 6px;
+}
+
+button[type="submit"]:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  form {
+    grid-template-columns: 1fr;
+  }
+  .full,
+  label,
+  input,
+  select,
+  #username,
+  #phone,
+  #city,
+  #zip {
+    grid-column: 1 / -1 !important;
+  }
+}
